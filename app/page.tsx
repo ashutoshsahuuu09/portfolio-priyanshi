@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { HexDump, PhonesArt, ShopArt } from "@/components/art";
+import { Avatar } from "@/components/avatar";
 import { Brand, Line } from "@/components/icons";
 import { Nav } from "@/components/nav";
 import { email, github, linkedin, mailto, name } from "@/lib/site";
@@ -18,7 +19,7 @@ export default function Home() {
       <main>
         <p className="glass-pill enter"><i className="dot" />Graduating June 2027</p>
         <h1 className="enter">
-          <span className="mono" aria-hidden="true">PM</span>
+          <Avatar />
           {name}.
         </h1>
         <p className="home-tag enter">Security tester who knows how apps are built.</p>

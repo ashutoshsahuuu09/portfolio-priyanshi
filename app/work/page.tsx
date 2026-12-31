@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { HexDump, NetworkArt, PhonesArt, RiskArt, ShopArt, Skyline } from "@/components/art";
+import { Avatar } from "@/components/avatar";
 import { Brand, Line } from "@/components/icons";
 import { Investigation } from "@/components/investigation";
 import { Nav } from "@/components/nav";
@@ -55,7 +56,7 @@ export default function Work() {
         <section className="hero">
           <p className="pill enter"><i className="dot" />Graduating June 2027</p>
           <h1 className="enter">
-            <span className="mono" aria-hidden="true">PM</span>
+            <Avatar />
             Security tester who knows how apps are <em>built.</em>
           </h1>
           <p className="lede enter">
@@ -209,7 +210,7 @@ export default function Work() {
         <div className="wrap">
           <div className="foot-top">
             <div>
-              <p className="foot-name"><span className="mono" aria-hidden="true">PM</span>{name}</p>
+              <p className="foot-name"><Avatar />{name}</p>
               <p>Security tester who knows how apps are built.</p>
             </div>
             <ul>

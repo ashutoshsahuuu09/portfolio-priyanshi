@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { mailto, name } from "@/lib/site";
+import { Avatar } from "./avatar";
 import { Line } from "./icons";
 
 export function Nav() {
@@ -18,7 +19,7 @@ export function Nav() {
   return (
     <nav className="island" data-compact={compact} aria-label="Main">
       <Link href="/" className="island-home" aria-label={`${name}, home`}>
-        <span className="mono" aria-hidden="true">PM</span>
+        <Avatar />
         <span className="island-name">{name}</span>
       </Link>
       <div className="island-more">

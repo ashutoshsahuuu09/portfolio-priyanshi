@@ -6,7 +6,6 @@
   --rule: #dcdce1;
   --blue: #0066cc;
   --lift: 0 1px 2px rgb(0 0 0 / 0.04), 0 12px 32px -16px rgb(0 0 0 / 0.14);
-  --dusk: linear-gradient(135deg, #4a3557, #c4586a 55%, #f4a259);
   --ease: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
@@ -22,7 +21,7 @@ svg { display: block; }
 .wrap { width: min(1160px, 100% - 40px); margin-inline: auto; }
 
 /* Shared pieces */
-.mono { display: inline-grid; place-items: center; flex: none; background: var(--dusk); color: #fff; font-family: var(--serif), serif; font-weight: 700; letter-spacing: -0.02em; }
+.avatar { flex: none; object-fit: cover; background: #d6d5df; }
 .dot { width: 10px; height: 10px; border-radius: 50%; background: #30d158; box-shadow: 0 0 0 5px rgb(48 209 88 / 0.18); }
 .pill { display: inline-flex; align-items: center; gap: 12px; padding: 7px 16px; border-radius: 999px; background: #fff; font-size: 14px; box-shadow: 0 2px 16px rgb(0 0 0 / 0.1); }
 .chip { display: inline-block; padding: 6px 12px; border-radius: 999px; background: var(--chip); color: #3a3a3c; font-size: 13px; font-weight: 500; line-height: 18px; letter-spacing: 0; }
@@ -58,7 +57,7 @@ svg { display: block; }
 .glass-dot svg { width: 18px; }
 .glass-pill { display: inline-flex; align-items: center; gap: 12px; margin-top: 138px; padding: 9px 16px; border-radius: 999px; font-size: 16px; }
 .home h1 { display: flex; align-items: center; gap: 16px; margin-top: 34px; font: 700 clamp(34px, 6.6vw, 70px) / 1.05 var(--serif), serif; letter-spacing: -0.035em; text-shadow: 0 1px 14px rgb(0 0 0 / 0.28); }
-.home h1 .mono { width: 2.3em; height: 2.3em; border: 3px solid #fff; border-radius: 0.65em; font-size: 0.46em; rotate: -4deg; text-shadow: none; }
+.home h1 .avatar { width: 2.3em; height: 2.3em; border: 3px solid #fff; border-radius: 0.65em; font-size: 0.46em; rotate: -4deg; }
 .home-tag { max-width: 15em; margin-top: 6px; font: 700 clamp(32px, 5.2vw, 55px) / 1.1 var(--serif), serif; letter-spacing: -0.03em; text-shadow: 0 1px 18px rgb(0 0 0 / 0.5); text-wrap: balance; }
 .home-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; margin-top: 44px; }
 .home-cta p { max-width: 430px; padding: 12px 18px; border-radius: 18px; background: rgb(0 0 0 / 0.5); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); font-size: 18px; font-weight: 500; }
@@ -78,7 +77,7 @@ svg { display: block; }
 .island { position: fixed; top: 15px; inset-inline: 0; z-index: 10; display: flex; width: fit-content; margin-inline: auto; align-items: center; padding: 6px; border-radius: 999px; background: #000; color: #fff; font-size: 14px; font-weight: 500; white-space: nowrap; box-shadow: 0 10px 30px -10px rgb(0 0 0 / 0.4); }
 .island a { border-radius: 999px; }
 .island-home { display: flex; align-items: center; gap: 10px; padding: 2px 16px 2px 2px; font-weight: 600; }
-.island .mono { width: 36px; height: 36px; border-radius: 50%; font-size: 15px; }
+.island .avatar { width: 36px; height: 36px; border-radius: 50%; }
 .island-more { display: grid; grid-template-columns: 1fr; transition: grid-template-columns 0.45s var(--ease), opacity 0.25s; }
 .island-more > div { display: flex; align-items: center; min-width: 0; overflow: hidden; }
 .island-more a { padding: 10px 12px; }
@@ -90,7 +89,7 @@ svg { display: block; }
 /* Work: hero */
 .hero { padding-top: 150px; }
 .hero h1 { max-width: 13.2em; margin-top: 28px; font: 700 clamp(40px, 6.4vw, 70px) / 1.13 var(--serif), serif; letter-spacing: -0.035em; text-wrap: balance; }
-.hero h1 .mono { width: 2.3em; height: 2.3em; margin-right: 0.3em; border: 3px solid #fff; border-radius: 50%; font-size: 0.42em; line-height: 1; vertical-align: 0.34em; box-shadow: 0 4px 14px rgb(0 0 0 / 0.16); }
+.hero h1 .avatar { width: 2.3em; height: 2.3em; margin-right: 0.3em; border: 3px solid #fff; border-radius: 50%; font-size: 0.42em; vertical-align: -0.38em; box-shadow: 0 4px 14px rgb(0 0 0 / 0.16); }
 .lede { max-width: 25em; margin: 18px 0 30px; color: var(--muted); font-size: clamp(20px, 2.4vw, 25px); font-weight: 600; line-height: 1.36; letter-spacing: -0.015em; }
 
 /* Work: tiles */
@@ -215,7 +214,7 @@ svg { display: block; }
 .foot { overflow: hidden; border-top: 1px solid #e6e6ea; padding-top: 60px; color: var(--muted); font-size: 14px; }
 .foot-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 28px; }
 .foot-name { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; color: var(--ink); font-size: 24px; font-weight: 600; letter-spacing: -0.02em; }
-.foot-name .mono { width: 34px; height: 34px; border-radius: 50%; font-size: 14px; }
+.foot-name .avatar { width: 34px; height: 34px; border-radius: 50%; }
 .foot-top ul { display: flex; gap: 24px; }
 .foot-top li a { display: block; padding: 8px 0; color: var(--ink); }
 .credit { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--rule); }
