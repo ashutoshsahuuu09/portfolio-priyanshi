@@ -72,6 +72,28 @@ export function NetworkArt() {
   );
 }
 
+const hosts = [
+  [860, 120], [1010, 210], [1180, 110], [1330, 230], [1120, 330], [940, 380], [1270, 400], [1400, 90],
+  [1420, 480], [1060, 500], [780, 270], [1210, 560], [700, 420], [1340, 680], [960, 640], [1120, 740],
+] as const;
+const links = [
+  [0, 1], [1, 2], [2, 3], [1, 4], [4, 5], [4, 6], [3, 6], [2, 7], [3, 7], [6, 8], [5, 9], [4, 9],
+  [0, 10], [10, 5], [10, 12], [6, 11], [9, 11], [11, 13], [8, 13], [9, 14], [14, 15], [11, 15],
+] as const;
+
+export function NetworkBackdrop() {
+  return (
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMaxYMid slice">
+      {links.map(([a, b]) => (
+        <line key={`${a}-${b}`} x1={hosts[a][0]} y1={hosts[a][1]} x2={hosts[b][0]} y2={hosts[b][1]} />
+      ))}
+      {hosts.map(([x, y], i) => (
+        <circle key={x} cx={x} cy={y} r={i % 5 === 4 ? 7 : 4} />
+      ))}
+    </svg>
+  );
+}
+
 export function RiskArt() {
   const heat = ["#7fb7a3", "#b9c77e", "#f2c35b", "#ee8f4e", "#d9534f"];
   return (
