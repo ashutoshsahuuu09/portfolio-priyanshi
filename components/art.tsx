@@ -81,16 +81,39 @@ const links = [
   [0, 10], [10, 5], [10, 12], [6, 11], [9, 11], [11, 13], [8, 13], [9, 14], [14, 15], [11, 15],
 ] as const;
 
+// A closed loop of links that one probe travels, host to host. Timing is in globals.css, for six hops.
+const route = [2, 7, 3, 6, 4, 1];
+
 export function NetworkBackdrop() {
   return (
-    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMaxYMid slice">
-      {links.map(([a, b]) => (
-        <line key={`${a}-${b}`} x1={hosts[a][0]} y1={hosts[a][1]} x2={hosts[b][0]} y2={hosts[b][1]} />
-      ))}
-      {hosts.map(([x, y], i) => (
-        <circle key={x} cx={x} cy={y} r={i % 5 === 4 ? 7 : 4} />
-      ))}
-    </svg>
+    <>
+      <svg className="net" viewBox="0 0 1440 900" preserveAspectRatio="xMaxYMid slice">
+        {links.map(([a, b]) => (
+          <line key={`${a}-${b}`} x1={hosts[a][0]} y1={hosts[a][1]} x2={hosts[b][0]} y2={hosts[b][1]} />
+        ))}
+        {hosts.map(([x, y], i) => (
+          <circle key={i} cx={x} cy={y} r={i % 5 === 4 ? 7 : 4} />
+        ))}
+      </svg>
+      <svg viewBox="0 0 1440 900" preserveAspectRatio="xMaxYMid slice">
+        {route.map((host, i) => {
+          const [x, y] = hosts[host];
+          const [toX, toY] = hosts[route[(i + 1) % route.length]];
+          return (
+            <g key={host}>
+              <circle className="ping" cx={toX} cy={toY} r="26" style={{ "--i": i } as React.CSSProperties} />
+              <circle
+                className="hop"
+                cx={x}
+                cy={y}
+                r="6"
+                style={{ "--i": i, "--dx": `${toX - x}px`, "--dy": `${toY - y}px` } as React.CSSProperties}
+              />
+            </g>
+          );
+        })}
+      </svg>
+    </>
   );
 }
 

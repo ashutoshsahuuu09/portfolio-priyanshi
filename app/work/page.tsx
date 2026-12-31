@@ -219,10 +219,6 @@ export default function Work() {
               <li><a href={github}>GitHub</a></li>
             </ul>
           </div>
-          <p className="credit">
-            Design inspired by <a href="https://tarunbaskar.com">Tarun Baskar</a>. Sky photo by{" "}
-            <a href="https://unsplash.com/@fanhungry">Dương Trần Quốc</a> on Unsplash.
-          </p>
           <svg className="foot-big" viewBox="0 0 1160 150" aria-hidden="true">
             <text x="0" y="168" textLength="1160" lengthAdjust="spacingAndGlyphs">{name}</text>
           </svg>
